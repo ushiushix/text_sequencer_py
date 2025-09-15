@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+# Treat MIDI as binary
+*.mid binary
+examples/*.mid binary
+
