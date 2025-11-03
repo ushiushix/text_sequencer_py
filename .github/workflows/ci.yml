@@ -20,6 +20,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
+          python -m pip install -e .[midi]
       - name: Lint (ruff)
         run: ruff check
       - name: Format check (black)
