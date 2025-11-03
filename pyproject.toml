@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text_sequencer"
+version = "0.1.0"
+description = "Create MIDI note events from a simple text notation."
+requires-python = ">=3.9"
+authors = [{name = "Koichi Inoue"}]
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = []
+keywords = ["midi", "music", "sequencer", "text", "parser"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+  "Topic :: Multimedia :: Sound/Audio :: MIDI",
+]
+[project.urls]
+Homepage = "https://github.com/ushiushix/text_sequencer_py"
+Repository = "https://github.com/ushiushix/text_sequencer_py"
+Issues = "https://github.com/ushiushix/text_sequencer_py/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "mypy", "ruff", "black"]
+midi = ["mido>=1.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["text_sequencer*"]
+
+[tool.setuptools.package-data]
+text_sequencer = ["py.typed"]
+
+[project.scripts]
+text-sequencer = "text_sequencer.__main__:main"
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
